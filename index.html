@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Letter 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f8f1e7 url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    color: #3e2f24;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 3.5rem;
+    color: #6b4b3e;
+    margin-top: 60px;
+    padding: 0 15px;
+    animation: fadeIn 2s ease-in-out;
+    line-height: 1.2;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  p {
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 20px;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #4b3b2e;
+  }
+
+  .divider {
+    width: 120px;
+    height: 2px;
+    background: #bfa588;
+    margin: 30px auto;
+  }
+
+  .gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 40px auto;
+    max-width: 900px;
+    padding: 0 10px;
+  }
+
+  .photo {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    border: 5px solid #d3bfa4;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(80, 60, 45, 0.3);
+    background-color: #fffaf3;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.4) contrast(1.1);
+    transition: opacity 0.5s ease;
+  }
+
+  .photo:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 25px rgba(120, 90, 60, 0.5);
+  }
+
+  .photo::after {
+    content: attr(data-message);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(73, 56, 44, 0.85);
+    color: #fbeee0;
+    font-size: 1rem;
+    font-style: italic;
+    opacity: 0;
+    padding: 20px;
+    transition: opacity 0.6s ease;
+  }
+
+  .photo:hover::after {
+    opacity: 1;
+  }
+
+  .btn {
+    background-color: #bfa588;
+    border: none;
+    border-radius: 40px;
+    color: #fff;
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 40px;
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .btn:hover {
+    background-color: #a88c6f;
+    transform: scale(1.05);
+  }
+
+  #letter {
+    display: none;
+    background: rgba(255, 250, 240, 0.9);
+    border: 2px solid #c9b79a;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(80, 60, 40, 0.3);
+    margin: 50px auto;
+    padding: 40px;
+    max-width: 700px;
+    font-size: 1.1rem;
+    text-align: left;
+    color: #3a2d23;
+    animation: fadeIn 1.5s ease-in-out;
+  }
+
+  footer {
+    margin-top: 60px;
+    font-size: 0.9rem;
+    color: #7a6652;
+    padding-bottom: 30px;
+  }
+
+  /* --- MOBILE RESPONSIVE STYLES --- */
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2.5rem;
+      margin-top: 40px;
+    }
+
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      padding: 0 15px;
+    }
+
+    .gallery {
+      gap: 15px;
+    }
+
+    .photo {
+      width: 180px;
+      height: 180px;
+      border-width: 4px;
+    }
+
+    .photo::after {
+      font-size: 0.9rem;
+      padding: 15px;
+    }
+
+    .btn {
+      font-size: 1rem;
+      padding: 12px 30px;
+    }
+
+    #letter {
+      padding: 25px;
+      margin: 30px 15px;
+      font-size: 1rem;
+      border-radius: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: 2rem;
+      margin-top: 30px;
+    }
+
+    .photo {
+      width: 150px;
+      height: 150px;
+    }
+
+    .btn {
+      width: 80%;
+      font-size: 0.95rem;
+    }
+
+    p, #letter {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    footer {
+      font-size: 0.8rem;
+      padding: 20px 0;
+    }
+  }
+  @media (max-width: 768px) {
+  h1 {
+    font-size: 2.4rem;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.9rem;
+    margin-top: 30px;
+    line-height: 1.3;
+  }
+}
+
+</style>
+
+</head>
+<body>
+
+  <h1> ⋆˚✿˖° Happy Birthday Oreo! ⋆˚✿˖°</h1>
+  <div class="divider"></div>
+
+  <p>
+    Dearest Vanshika,
+    in the quiet corners of my heart,your presence is a gentle whisper,
+    a voice that stays with me through every season.
+    Today, on your special day, i want to make you feel specially cherished and i want to tell you just
+    <em>how much you mean to me.</em>  
+    our story holds in vast canvas of universe,painted with hues of laughter and shades of endless colours of love.
+    with every photo here, i hope you remember the sparkle inside you that brightens my world.
+  </p>
+
+  <div class="gallery">
+    <div class="photo" data-message="Your smile — my favorite kind of sunrise.">
+      <img src="1000113323_LE_upscale_balanced_x4.jpg" alt="Vanshika Photo 1">
+    </div>
+    <div class="photo" data-message="The way you look at the world makes it worth staying in.">
+      <img src="IMG_20250907_002444_047.jpg" alt="Vanshika Photo 2">
+    </div>
+    <div class="photo" data-message="Every moment with you is poetry in motion.">
+      <img src="IMG_20250924_202031_563.jpg" alt="Vanshika Photo 3">
+    </div>
+    <div class="photo" data-message="If warmth had a face, it would be yours.">
+      <img src="IMG-20241117-WA0051.jpg" alt="Vanshika Photo 4">
+    </div>
+  </div>
+
+  <button class="btn" onclick="showLetter()">Open the Birthday Letter ✉️</button>
+
+  <div id="letter">
+    <p><strong> My dearest,</strong></p>
+    <p>
+     pta hai aj me soch raha tha ki humare bache kaise honge? fir yaad aaya ki unki mummy toh miss universe hai. itne cute honge na sab bolenge biwi kaha se lekar aaya ye banda. tujhe milne ka maan karta hai roz. teri awaz sunane ka maan hai, mujhe toh bus school ki yaadein yaad aati hai jab tu hassti hoti thi aur tujhe pta nahi hota tha ki me dekh raha hota hu. kya din the wo jab hum bus me nonstop baatein karte the sabko lagta tha inke kuch chal raha hai.. me aj bhi ek baat samjh nahi paya us waqat bhi aur abhi bhi nii ki wo kya cheez hai jo mujhe tu har ek cheez me dikhti hai lgta me aj tak daydreaming karta hu (,,╥﹏╥,,)
+     thank you for being my anchor and cutest life partner. i promise to cherish and love you more with each passing day. happy birthday habibi ❤(my true love)
+    <p style="text-align:right; margin-top:40px;">
+      Forever yours,<br>
+      <em>gurshan</em>
+    </p>
+  </div>
+
+  <footer>Made with timeless love</footer>
+
+  <script>
+    function showLetter() {
+      const letter = document.getElementById('letter');
+      letter.style.display = 'block';
+      letter.scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
